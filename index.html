@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Warung Makan Ibu Sanum — Buku Menu Digital</title>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=PT+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFF8F6;--surface:#FFFFFF;--surface2:#FCEAE5;--ink:#221A17;--muted:#55433D;--line:#DBC1B9;
+  --primary:#8B3A1E;--primary-d:#6D2409;--on-primary:#FFFFFF;--accent:#E9A23B;--ok-bg:#E2EFE6;--ok:#1F5132;
+  --shadow:0 10px 30px -12px rgba(109,36,9,.28);
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#1A110F;--surface:#271E1B;--surface2:#322825;--ink:#F0DFDA;--muted:#DBC1B9;--line:#55433D;--primary:#FFB59D;--primary-d:#F4B9A6;--on-primary:#5D1801;--accent:#E9A23B;--ok-bg:#1d3a28;--ok:#9fd8b1;--shadow:0 10px 30px -12px rgba(0,0,0,.6)}
+}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 72px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"PT Sans",system-ui,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Libre Baskerville",Georgia,serif;margin:0;line-height:1.2}
+.wrap{max-width:1100px;margin:0 auto;padding-left:20px;padding-right:20px}
+
+/* HERO */
+.hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#6D2409 0%,#8B3A1E 55%,#B4552F 100%);color:#fff}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.07)}
+.hero::before{width:380px;height:380px;right:-120px;top:-140px}
+.hero::after{width:240px;height:240px;left:-90px;bottom:-110px}
+.hero-in{position:relative;z-index:1;display:grid;gap:28px;padding-top:40px;padding-bottom:64px;align-items:center}
+.badge{display:inline-flex;gap:8px;align-items:center;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);padding:6px 14px;border-radius:999px;font-size:13px;font-weight:700;letter-spacing:.3px}
+.hero h1{font-size:clamp(30px,6vw,52px);margin:18px 0 14px;text-wrap:balance}
+.hero p{max-width:46ch;margin:0 0 24px;color:#FFE6DD;font-size:16px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;font-weight:700;text-decoration:none;font-size:15px;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn-1{background:var(--accent);color:#3a1d00}
+.btn-2{border:1.5px solid rgba(255,255,255,.55);color:#fff}
+.hero-art{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;width:100%}
+.hero-art span{aspect-ratio:1;border-radius:20px;display:grid;place-items:center;font-size:clamp(28px,8vw,48px);background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(4px)}
+
+/* INFO STRIP */
+.strip{position:relative;z-index:2;margin-top:-34px}
+.strip-grid{display:grid;grid-template-columns:repeat(3,1fr);background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);overflow:hidden}
+.strip-grid div{padding:14px 6px;text-align:center}
+.strip-grid div+div{border-left:1px solid var(--line)}
+.strip b{display:block;font-family:"Libre Baskerville",serif;font-size:clamp(15px,3.4vw,22px);color:var(--primary)}
+.strip small{color:var(--muted);font-size:12px}
+
+/* TABS */
+.tabs-bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);margin-top:28px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:11;background:var(--bg)}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:12px 0;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;border:1px solid var(--line);background:var(--surface);color:var(--muted);font:700 14px "PT Sans",sans-serif;padding:9px 18px;border-radius:999px;cursor:pointer;transition:all .15s}
+.tab:hover{background:var(--surface2)}
+.tab[aria-selected="true"]{background:var(--primary);color:var(--on-primary);border-color:var(--primary)}
+.tab:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+
+/* MENU */
+.sec-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:36px 0 18px}
+.sec-head h2{font-size:clamp(22px,4vw,30px)}
+.sec-head span{color:var(--muted);font-size:14px}
+.grid{display:grid;grid-template-columns:1fr;gap:18px}
+.card{position:relative;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:var(--shadow);transition:transform .2s}
+.card:hover{transform:translateY(-4px)}
+.card.hidden{display:none}
+.art{position:relative;display:grid;place-items:center;min-height:170px;font-size:84px;overflow:hidden}
+.art::before{content:"";position:absolute;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.28);right:-60px;top:-70px}
+.art::after{content:"";position:absolute;width:130px;height:130px;border-radius:50%;background:rgba(0,0,0,.06);left:-30px;bottom:-50px}
+.art i{position:relative;z-index:1;font-style:normal;filter:drop-shadow(0 8px 10px rgba(0,0,0,.2))}
+.art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2}
+.g-soto{background:linear-gradient(135deg,#F7C873,#E9A23B)}
+.g-rames{background:linear-gradient(135deg,#F2A58A,#C9593A)}
+.g-goreng{background:linear-gradient(135deg,#F5D98B,#D99A2B)}
+.g-minum{background:linear-gradient(135deg,#9AD4E3,#3F93AE)}
+.body{padding:20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.chip{font-size:12px;font-weight:700;color:var(--primary);background:var(--surface2);padding:4px 12px;border-radius:999px}
+.ok{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--ok);background:var(--ok-bg);padding:4px 12px;border-radius:999px}
+.ok::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.card h3{font-size:21px}
+.card p{margin:0;color:var(--muted);font-size:15px}
+.price{margin-top:auto;padding-top:14px;border-top:1px dashed var(--line);display:flex;justify-content:space-between;align-items:baseline}
+.price small{color:var(--muted)}
+.price b{font-family:"Libre Baskerville",serif;font-size:22px;color:var(--primary);font-variant-numeric:tabular-nums}
+.star{position:absolute;top:14px;left:14px;z-index:2;background:#fff;color:#6D2409;font-size:12px;font-weight:700;padding:5px 12px;border-radius:999px;box-shadow:0 4px 10px rgba(0,0,0,.15)}
+
+/* HOW TO ORDER */
+.how{margin:56px 0 0;background:var(--surface2);border-top:1px solid var(--line)}
+.how .wrap{padding-top:40px;padding-bottom:40px}
+.how h2{text-align:center;font-size:clamp(22px,4vw,30px);margin-bottom:28px}
+.steps{display:grid;gap:16px;grid-template-columns:1fr}
+.step{display:flex;gap:14px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:18px}
+.step em{flex:none;width:40px;height:40px;border-radius:50%;background:var(--primary);color:var(--on-primary);display:grid;place-items:center;font:700 18px "Libre Baskerville",serif;font-style:normal}
+.step b{display:block;margin-bottom:2px}
+.step span{color:var(--muted);font-size:14px}
+
+footer{background:#2b1410;color:#F0DFDA;text-align:center;padding:36px 20px calc(36px + env(safe-area-inset-bottom,0px))}
+footer h3{font-size:20px;margin-bottom:8px}
+footer p{margin:4px auto;max-width:52ch;color:#DBC1B9;font-size:14px}
+
+/* RESPONSIVE */
+@media (max-width:480px){
+  .btn{flex:1 1 100%;justify-content:center}
+  .strip b{font-size:14px}
+  .strip small{font-size:11px}
+  .art{min-height:150px;font-size:72px}
+  .body{padding:16px}
+  .sec-head{margin-top:28px}
+}
+@media (min-width:640px) and (max-width:899px){
+  .hero-in{grid-template-columns:1.1fr .9fr}
+  .hero-art{grid-template-columns:repeat(2,1fr);max-width:300px;margin-left:auto}
+  .hero-art span{font-size:56px;border-radius:24px}
+  .hero-art span:nth-child(even){transform:translateY(16px)}
+  .step{flex-direction:column}
+}
+@media (min-width:640px){
+  .grid{grid-template-columns:repeat(12,1fr);gap:22px}
+  .card{grid-column:span 6}
+  .steps{grid-template-columns:repeat(3,1fr)}
+  .step{flex-direction:column}
+}
+@media (min-width:900px){
+  .hero-in{grid-template-columns:1.2fr .8fr;padding-top:76px;padding-bottom:96px}
+  .hero-art{grid-template-columns:repeat(2,1fr);max-width:340px;margin-left:auto}
+  .hero-art span{font-size:60px;border-radius:24px}
+  .hero-art span:nth-child(even){transform:translateY(22px)}
+  .grid[data-filter="semua"] .card:nth-child(4n+1),.grid[data-filter="semua"] .card:nth-child(4n+4){grid-column:span 7}
+  .grid[data-filter="semua"] .card:nth-child(4n+2),.grid[data-filter="semua"] .card:nth-child(4n+3){grid-column:span 5}
+  .grid[data-filter="semua"] .card:nth-child(4n+1) .art,.grid[data-filter="semua"] .card:nth-child(4n+4) .art{min-height:230px;font-size:100px}
+}
+@media (min-width:640px){
+  .grid:not([data-filter="semua"]) .card{grid-column:span 12;flex-direction:row}
+  .grid:not([data-filter="semua"]) .art{flex:0 0 40%}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap hero-in">
+    <div>
+      <span class="badge">📖 Buku Menu Digital</span>
+      <h1>Warung Makan Ibu Sanum</h1>
+      <p>Masakan rumahan hangat dengan harga bersahabat. Pilih menu favoritmu, lalu pesan langsung di kasir atau ke petugas meja.</p>
+      <div class="cta">
+        <a class="btn btn-1" href="#menu">Lihat Menu →</a>
+        <a class="btn btn-2" href="#cara">Cara Memesan</a>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true"><span>🍜</span><span>🍛</span><span>🍤</span><span>🥤</span></div>
+  </div>
+</header>
+
+<div class="wrap strip">
+  <div class="strip-grid">
+    <div><b>07.00–21.00</b><small>Buka setiap hari (WIB)</small></div>
+    <div><b>Rp 2.000</b><small>Harga mulai dari</small></div>
+    <div><b>4 Kategori</b><small>Menu tersedia</small></div>
+  </div>
+</div>
+
+<nav class="tabs-bar" aria-label="Filter kategori menu">
+  <div class="wrap">
+    <div class="tabs" role="tablist" aria-label="Kategori menu">
+      <button class="tab" role="tab" data-category="semua" aria-selected="true" tabindex="0">Semua Menu</button>
+      <button class="tab" role="tab" data-category="soto" aria-selected="false" tabindex="-1">🍜 Soto</button>
+      <button class="tab" role="tab" data-category="nasi-rames" aria-selected="false" tabindex="-1">🍛 Nasi Rames</button>
+      <button class="tab" role="tab" data-category="gorengan" aria-selected="false" tabindex="-1">🍤 Aneka Gorengan</button>
+      <button class="tab" role="tab" data-category="minuman" aria-selected="false" tabindex="-1">🥤 Aneka Minuman</button>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap" id="menu">
+  <div class="sec-head">
+    <h2 id="title">Daftar Menu</h2>
+    <span id="count">4 hidangan</span>
+  </div>
+
+  <section class="grid" id="grid" data-filter="semua" aria-label="Daftar hidangan">
+    <article class="card" data-item-category="soto">
+      <span class="star">⭐ Favorit</span>
+      <div class="art g-soto" role="img" aria-label="Semangkuk soto hangat"><i>🍜</i><img src="assets/soto.jpg" alt="Semangkuk Soto Hangat dengan suwiran ayam, soun, dan bawang goreng" loading="lazy" onerror="this.remove()"></div>
+      <div class="body">
+        <div class="row"><span class="chip">Soto</span><span class="ok">Tersedia</span></div>
+        <h3>Soto Hangat</h3>
+        <p>Kuah gurih rempah segar dengan suwiran ayam, soun, dan taburan bawang goreng.</p>
+        <div class="price"><small>Harga</small><b>Rp 5.000</b></div>
+      </div>
+    </article>
+
+    <article class="card" data-item-category="nasi-rames">
+      <div class="art g-rames" role="img" aria-label="Sepiring nasi rames"><i>🍛</i><img src="assets/nasi_rames.jpg" alt="Sepiring Nasi Rames dengan pilihan lauk rumahan dan sambal" loading="lazy" onerror="this.remove()"></div>
+      <div class="body">
+        <div class="row"><span class="chip">Nasi Rames</span><span class="ok">Tersedia</span></div>
+        <h3>Nasi Rames</h3>
+        <p>Pilihan lauk rumahan hemat dan mengenyangkan, harga bervariasi sesuai pilihan lauk.</p>
+        <div class="price"><small>Harga</small><b>Rp 3.000 – 5.000</b></div>
+      </div>
+    </article>
+
+    <article class="card" data-item-category="gorengan">
+      <div class="art g-goreng" role="img" aria-label="Aneka gorengan"><i>🍤</i><img src="assets/gorengan.jpg" alt="Aneka Gorengan renyah seperti tempe mendoan, tahu isi, dan bakwan" loading="lazy" onerror="this.remove()"></div>
+      <div class="body">
+        <div class="row"><span class="chip">Aneka Gorengan</span><span class="ok">Tersedia</span></div>
+        <h3>Aneka Gorengan</h3>
+        <p>Gorengan renyah hangat seperti tempe mendoan, tahu isi, atau bakwan. Isi 3 pcs per Rp 2.000.</p>
+        <div class="price"><small>Harga</small><b>Rp 2.000 / 3 pcs</b></div>
+      </div>
+    </article>
+
+    <article class="card" data-item-category="minuman">
+      <div class="art g-minum" role="img" aria-label="Aneka minuman segar"><i>🥤</i><img src="assets/minuman.jpg" alt="Aneka Minuman segar es teh manis dan teh hangat" loading="lazy" onerror="this.remove()"></div>
+      <div class="body">
+        <div class="row"><span class="chip">Aneka Minuman</span><span class="ok">Tersedia</span></div>
+        <h3>Aneka Minuman</h3>
+        <p>Beragam minuman segar hangat maupun es, seperti es teh, teh hangat, jeruk, atau kopi.</p>
+        <div class="price"><small>Harga</small><b>Rp 3.000 – 4.000</b></div>
+      </div>
+    </article>
+  </section>
+</main>
+
+<section class="how" id="cara">
+  <div class="wrap">
+    <h2>Cara Memesan</h2>
+    <div class="steps">
+      <div class="step"><em>1</em><div><b>Pilih menu</b><span>Lihat daftar hidangan dan harganya di buku menu ini.</span></div></div>
+      <div class="step"><em>2</em><div><b>Sampaikan pesanan</b><span>Langsung ke kasir atau petugas meja kami.</span></div></div>
+      <div class="step"><em>3</em><div><b>Nikmati hidangan</b><span>Pesanan diantar hangat ke meja Anda.</span></div></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <h3>Warung Makan Ibu Sanum</h3>
+  <p>Jam Buka: Setiap Hari, 07.00 – 21.00 WIB</p>
+  <p>Terima kasih telah berkunjung. Selamat menikmati!</p>
+</footer>
+
+<script>
+(function(){
+  var tabs=[].slice.call(document.querySelectorAll('.tab'));
+  var cards=[].slice.call(document.querySelectorAll('.card'));
+  var grid=document.getElementById('grid');
+  var titles={semua:'Daftar Menu',soto:'Kategori Soto','nasi-rames':'Kategori Nasi Rames',gorengan:'Kategori Aneka Gorengan',minuman:'Kategori Aneka Minuman'};
+  function select(t){
+    var c=t.getAttribute('data-category'),n=0;
+    tabs.forEach(function(x){var s=x===t;x.setAttribute('aria-selected',s);x.setAttribute('tabindex',s?0:-1)});
+    cards.forEach(function(k){var m=c==='semua'||k.getAttribute('data-item-category')===c;k.classList.toggle('hidden',!m);if(m)n++});
+    grid.setAttribute('data-filter',c);
+    document.getElementById('title').textContent=titles[c];
+    document.getElementById('count').textContent=n+' hidangan';
+  }
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){select(t)});
+    t.addEventListener('keydown',function(e){
+      var j=null;
+      if(e.key==='ArrowRight')j=(i+1)%tabs.length;
+      if(e.key==='ArrowLeft')j=(i-1+tabs.length)%tabs.length;
+      if(e.key==='Home')j=0;
+      if(e.key==='End')j=tabs.length-1;
+      if(j!==null){e.preventDefault();tabs[j].focus();select(tabs[j])}
+    });
+  });
+})();
+</script>
+</body>
+</html>
